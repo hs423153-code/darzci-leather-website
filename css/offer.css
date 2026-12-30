@@ -1,6 +1,6 @@
 /*==================================================
-        DARZCI  —  AUTUMN SALE THEME
-   burgundy • pumpkin orange • antique gold • candlelight
+     DARZCI  —  NEW YEAR 2027 WINTER SALE THEME
+   midnight navy • glacial frost • champagne gold • snow
 ==================================================*/
 
 *{
@@ -10,17 +10,19 @@
 }
 
 :root{
-    --burgundy:#5a1a2b;
-    --burgundy-deep:#3b0f1c;
-    --espresso:#1b0f0b;
-    --brown:#2a1710;
-    --cream:#f7eddc;
-    --cream-2:#fbf5ea;
-    --gold:#e0a24a;
-    --gold-light:#f6cf8d;
-    --copper:#c8651b;
-    --pumpkin:#d9782a;
-    --text-soft:#7a6455;
+    --midnight:#06101f;
+    --navy:#0c2038;
+    --navy-light:#153458;
+    --frost-bg:#eef4fb;
+    --snow-white:#f8fbff;
+    --ice:#cfe6ff;
+    --ice-accent:#7ab8e8;
+    --ice-deep:#134678;
+    --champagne:#f5e1a4;
+    --gold:#d9b563;
+    --gold-deep:#b58c35;
+    --text-dark:#0b1a2e;
+    --text-soft:#53667d;
     --serif:"Playfair Display",Georgia,"Times New Roman",serif;
 }
 
@@ -29,8 +31,8 @@ html{
 }
 
 body{
-    background:var(--cream);
-    color:var(--espresso);
+    background:var(--frost-bg);
+    color:var(--text-dark);
     font-family:Inter,Arial,Helvetica,sans-serif;
     line-height:1.6;
     overflow-x:hidden;
@@ -59,22 +61,24 @@ a{
     display:inline-block;
     padding:15px 38px;
     border-radius:50px;
-    background:linear-gradient(135deg,#f6cf8d 0%,#e0a24a 50%,#c8741f 100%);
-    color:#2a1208;
+    background:linear-gradient(135deg,#fff3cd 0%,var(--champagne) 35%,var(--gold) 75%,var(--gold-deep) 100%);
+    color:#0a1728;
     font-size:15px;
     font-weight:700;
     letter-spacing:.5px;
     box-shadow:
-        0 10px 28px rgba(224,162,74,.35),
-        inset 0 1px 0 rgba(255,255,255,.45);
+        0 10px 30px rgba(217,181,99,.32),
+        0 0 24px rgba(142,202,230,.18),
+        inset 0 1px 0 rgba(255,255,255,.75);
     transition:.35s;
 }
 
 .btn:hover{
     transform:translateY(-4px);
     box-shadow:
-        0 16px 38px rgba(224,162,74,.55),
-        inset 0 1px 0 rgba(255,255,255,.45);
+        0 16px 40px rgba(217,181,99,.48),
+        0 0 34px rgba(207,230,255,.35),
+        inset 0 1px 0 rgba(255,255,255,.9);
 }
 
 
@@ -85,75 +89,164 @@ a{
 .offer-hero{
     position:relative;
     overflow:hidden;
-    padding:150px 0 170px;
+    padding:36px 0 170px;
     color:#fff;
     background:
-        radial-gradient(circle at 82% 18%,rgba(240,162,75,.38),transparent 46%),
-        radial-gradient(circle at 8% 95%,rgba(200,101,27,.28),transparent 42%),
-        linear-gradient(135deg,var(--burgundy-deep) 0%,var(--brown) 55%,var(--espresso) 100%);
+        radial-gradient(circle at 82% 18%,rgba(142,202,230,.28),transparent 46%),
+        radial-gradient(circle at 12% 88%,rgba(217,181,99,.18),transparent 42%),
+        radial-gradient(circle at 50% 0%,rgba(207,230,255,.14),transparent 52%),
+        linear-gradient(140deg,var(--midnight) 0%,var(--navy) 52%,var(--navy-light) 100%);
 }
 
-/* fairy lights twinkling in the dark */
+/* back to home button bar */
+.hero-topbar{
+    position:relative;
+    z-index:4;
+    display:flex;
+    align-items:center;
+    margin-bottom:88px;
+}
+
+.back-home-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 20px;
+    border-radius:50px;
+    background:rgba(235,246,255,.1);
+    border:1px solid rgba(207,230,255,.35);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    color:#f3f8ff;
+    font-size:13.5px;
+    font-weight:600;
+    letter-spacing:.4px;
+    box-shadow:
+        0 8px 24px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.18);
+    transition:.3s ease;
+}
+
+.back-home-btn .arrow{
+    display:inline-block;
+    font-size:16px;
+    line-height:1;
+    color:var(--champagne);
+    transition:transform .3s ease;
+}
+
+.back-home-btn:hover{
+    background:rgba(217,181,99,.18);
+    border-color:var(--gold);
+    color:var(--champagne);
+    transform:translateY(-2px);
+    box-shadow:
+        0 12px 28px rgba(0,0,0,.38),
+        0 0 20px rgba(142,202,230,.22);
+}
+
+.back-home-btn:hover .arrow{
+    transform:translateX(-4px);
+}
+
+/* starlight + seamless dual-layer falling snow */
 .hero-overlay{
     position:absolute;
     inset:0;
     pointer-events:none;
     background-image:
-        radial-gradient(circle,rgba(255,214,140,.9) 1.5px,transparent 2.5px),
-        radial-gradient(circle,rgba(255,190,100,.7) 1px,transparent 2px);
-    background-size:110px 90px,70px 130px;
-    background-position:0 0,35px 45px;
-    opacity:.22;
+        radial-gradient(circle,rgba(255,248,220,.95) 1.4px,transparent 2.4px),
+        radial-gradient(circle,rgba(207,230,255,.8) 1px,transparent 2px);
+    background-size:130px 110px,85px 140px;
+    background-position:0 0,42px 55px;
+    opacity:.35;
     animation:twinkle 4s ease-in-out infinite alternate;
-    -webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%);
-    mask-image:linear-gradient(to bottom,#000,transparent 85%);
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 65%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,#000 65%,transparent 100%);
 }
 
-/* falling leaves */
+.hero-overlay::before,
+.hero-overlay::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-repeat:repeat;
+}
+
+/* foreground crisp snowflakes */
+.hero-overlay::before{
+    background-image:
+        radial-gradient(circle,rgba(255,255,255,.95) 2.2px,transparent 3.5px),
+        radial-gradient(circle,rgba(225,242,255,.8) 1.6px,transparent 2.8px),
+        radial-gradient(circle,rgba(255,255,255,.65) 1.2px,transparent 2.2px);
+    background-size:200px 200px;
+    background-position:0 0;
+    animation:snowNear 9s linear infinite;
+}
+
+/* background distant snow mist */
+.hero-overlay::after{
+    background-image:
+        radial-gradient(circle,rgba(225,242,255,.6) 1.4px,transparent 2.5px),
+        radial-gradient(circle,rgba(255,255,255,.45) 1px,transparent 2px);
+    background-size:300px 300px;
+    background-position:0 0;
+    animation:snowFar 15s linear infinite;
+}
+
+/* glowing decorative snowflakes */
 .offer-hero::before,
 .offer-hero::after{
     position:absolute;
     pointer-events:none;
-    opacity:.55;
+    color:rgba(220,238,255,.6);
+    text-shadow:
+        0 0 24px rgba(142,202,230,.6),
+        0 0 50px rgba(207,230,255,.28);
 }
 
 .offer-hero::before{
-    content:"🍁";
-    top:14%;
+    content:"❄";
+    top:12%;
     right:9%;
-    font-size:74px;
-    transform:rotate(18deg);
-    animation:sway 7s ease-in-out infinite;
+    font-size:82px;
+    animation:floatSpin 16s linear infinite;
 }
 
 .offer-hero::after{
-    content:"🍂";
-    bottom:24%;
-    right:24%;
-    font-size:48px;
-    transform:rotate(-24deg);
-    animation:sway 9s ease-in-out infinite reverse;
+    content:"❄";
+    bottom:25%;
+    right:23%;
+    font-size:46px;
+    opacity:.7;
+    animation:sway 8s ease-in-out infinite reverse;
 }
 
 .hero-content{
     position:relative;
     z-index:2;
-    max-width:640px;
+    max-width:660px;
 }
 
+/* frosted glass New Year tag */
 .offer-tag{
     display:inline-block;
-    padding:9px 24px;
+    padding:10px 24px;
     margin-bottom:28px;
     border-radius:6px;
-    background:linear-gradient(180deg,#f8ecd0,#e8cf9c);
-    border:1px solid #c9923f;
-    color:var(--burgundy);
+    background:rgba(235,246,255,.12);
+    border:1px solid rgba(217,181,99,.65);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    color:var(--champagne);
     font-size:12px;
-    font-weight:800;
+    font-weight:700;
     letter-spacing:3px;
     text-transform:uppercase;
-    box-shadow:0 8px 22px rgba(0,0,0,.35);
+    box-shadow:
+        0 8px 24px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.25);
 }
 
 .offer-hero h1{
@@ -163,49 +256,50 @@ a{
     line-height:1.08;
     letter-spacing:1px;
     text-transform:uppercase;
-    color:var(--gold-light);
+    color:#f3f8ff;
+    text-shadow:0 6px 26px rgba(0,0,0,.35);
     margin-bottom:26px;
 }
 
 .offer-hero h1 span{
     display:block;
-    color:#f0a24b;   /* fallback */
-    background:linear-gradient(180deg,#ffe2ac 0%,#f0a24b 55%,#c8651b 100%);
+    color:var(--champagne); /* fallback */
+    background:linear-gradient(180deg,#ffffff 0%,#d7ecff 32%,var(--champagne) 68%,var(--gold) 100%);
     -webkit-background-clip:text;
     background-clip:text;
     -webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 6px 18px rgba(200,101,27,.45));
+    filter:drop-shadow(0 6px 22px rgba(142,202,230,.35));
 }
 
 .offer-hero p{
     max-width:540px;
     margin-bottom:38px;
-    color:rgba(255,240,220,.86);
+    color:rgba(226,240,255,.86);
     font-size:17px;
     line-height:1.85;
 }
 
 
 /*=========================================
-            AUTUMN SALE BANNER
+         NEW YEAR WINTER BANNER
 =========================================*/
 
-.autumn-banner{
+.winter-banner{
     position:relative;
     z-index:3;
     margin-top:-110px;
     padding-bottom:20px;
-    background:linear-gradient(to bottom,transparent 110px,var(--cream) 110px);
+    background:linear-gradient(to bottom,transparent 110px,var(--frost-bg) 110px);
 }
 
-.autumn-banner img{
+.winter-banner img{
     width:100%;
     height:auto;
     border-radius:24px;
-    border:2px solid rgba(224,162,74,.75);
+    border:2px solid rgba(217,181,99,.7);
     box-shadow:
-        0 35px 80px rgba(0,0,0,.45),
-        0 0 70px rgba(240,162,75,.25);
+        0 35px 80px rgba(6,16,31,.42),
+        0 0 65px rgba(142,202,230,.28);
 }
 
 
@@ -215,13 +309,13 @@ a{
 
 .section-heading{
     text-align:center;
-    margin-bottom:60px;
+    margin-bottom:58px;
 }
 
 .section-heading span{
     display:block;
     margin-bottom:12px;
-    color:var(--copper);
+    color:var(--ice-deep);
     font-size:13px;
     font-weight:700;
     letter-spacing:5px;
@@ -235,7 +329,7 @@ a{
     font-family:var(--serif);
     font-size:clamp(30px,4.4vw,48px);
     font-weight:700;
-    color:var(--espresso);
+    color:var(--text-dark);
 }
 
 .section-heading h2::after{
@@ -243,11 +337,22 @@ a{
     position:absolute;
     left:50%;
     bottom:0;
-    width:90px;
+    width:100px;
     height:3px;
     border-radius:10px;
     transform:translateX(-50%);
-    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    background:linear-gradient(90deg,transparent,var(--ice-accent),var(--gold),var(--ice-accent),transparent);
+}
+
+.section-subtitle{
+    max-width:600px;
+    margin:18px auto 0;
+    color:var(--text-soft);
+    font-size:15.5px;
+}
+
+.section-subtitle strong{
+    color:var(--ice-deep);
 }
 
 
@@ -257,113 +362,232 @@ a{
 
 .sale-products{
     padding:70px 0 110px;
-    background:var(--cream);
+    background:
+        radial-gradient(circle at 10% 12%,rgba(142,202,230,.2),transparent 38%),
+        radial-gradient(circle at 90% 85%,rgba(217,181,99,.12),transparent 36%),
+        var(--frost-bg);
 }
 
 .product-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:32px;
+    align-items:stretch;
 }
 
 .offer-card{
     position:relative;
+    display:flex;
+    flex-direction:column;
     overflow:hidden;
-    background:#fffaf2;
+    background:#ffffff;
     border-radius:24px;
-    border:1px solid rgba(201,138,53,.38);
-    box-shadow:0 18px 45px rgba(59,15,28,.12);
-    transition:.4s;
+    border:1px solid rgba(122,184,232,.36);
+    box-shadow:
+        0 18px 45px rgba(12,32,56,.08),
+        inset 0 1px 0 rgba(255,255,255,.95);
+    transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;
+}
+
+/* subtle top winter shimmer accent bar */
+.offer-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    z-index:5;
+    background:linear-gradient(90deg,var(--ice-accent),var(--gold),var(--ice-accent));
+    opacity:0;
+    transition:opacity .35s ease;
 }
 
 .offer-card:hover{
     transform:translateY(-10px);
     border-color:var(--gold);
     box-shadow:
-        0 30px 65px rgba(59,15,28,.24),
-        0 0 40px rgba(224,162,74,.25);
+        0 30px 65px rgba(12,32,56,.18),
+        0 0 42px rgba(142,202,230,.32);
+}
+
+.offer-card:hover::before{
+    opacity:1;
+}
+
+.offer-img-wrap{
+    position:relative;
+    width:100%;
+    height:300px;
+    overflow:hidden;
+    background:var(--navy);
+}
+
+/* gentle bottom vignette over product photo */
+.offer-img-wrap::after{
+    content:"";
+    position:absolute;
+    inset:auto 0 0 0;
+    height:42%;
+    pointer-events:none;
+    background:linear-gradient(to top,rgba(6,16,31,.45),transparent);
 }
 
 .offer-card img{
     width:100%;
-    height:300px;
+    height:100%;
     object-fit:cover;
-    transition:.6s;
+    transition:transform .65s ease;
 }
 
 .offer-card:hover img{
     transform:scale(1.07);
 }
 
-/* maroon plaque with gold trim, like the banner */
+/* midnight frosted % off badge */
 .sale-badge{
     position:absolute;
     top:16px;
     left:16px;
     z-index:3;
-    padding:7px 16px;
+    padding:7px 15px;
     border-radius:8px;
-    background:linear-gradient(180deg,#7a2338,#4a1020);
+    background:linear-gradient(180deg,rgba(21,52,88,.94),rgba(6,16,31,.94));
     border:1.5px solid var(--gold);
-    color:var(--gold-light);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    color:var(--champagne);
     font-size:12px;
     font-weight:800;
-    letter-spacing:1.5px;
-    box-shadow:0 8px 20px rgba(0,0,0,.35);
+    letter-spacing:1.4px;
+    box-shadow:
+        0 8px 20px rgba(6,16,31,.42),
+        0 0 14px rgba(142,202,230,.22);
+}
+
+/* subtle frosted category pill */
+.product-category{
+    position:absolute;
+    top:16px;
+    right:16px;
+    z-index:3;
+    padding:6px 12px;
+    border-radius:50px;
+    background:rgba(248,251,255,.88);
+    border:1px solid rgba(207,230,255,.7);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    color:var(--navy);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.6px;
+    text-transform:uppercase;
 }
 
 .offer-content{
-    padding:26px 26px 28px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    padding:24px 24px 26px;
+}
+
+.card-meta{
+    display:block;
+    margin-bottom:8px;
+    color:var(--ice-deep);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.6px;
+    text-transform:uppercase;
+    opacity:.85;
 }
 
 .offer-content h3{
     margin-bottom:8px;
     font-family:var(--serif);
     font-size:21px;
-    line-height:1.35;
-    color:var(--espresso);
+    line-height:1.32;
+    color:var(--text-dark);
 }
 
 .offer-content p{
-    margin-bottom:16px;
+    margin-bottom:18px;
     color:var(--text-soft);
-    font-size:14.5px;
+    font-size:14px;
+    line-height:1.6;
 }
 
-.price{
+/* dedicated pricing & savings breakdown panel */
+.price-box{
     display:flex;
-    align-items:center;
-    gap:12px;
-    margin-bottom:22px;
+    flex-direction:column;
+    gap:9px;
+    padding:15px 16px;
+    margin-bottom:20px;
+    border-radius:16px;
+    background:linear-gradient(135deg,#f3f8ff 0%,#ebf3fc 100%);
+    border:1px solid rgba(122,184,232,.34);
 }
 
-.old-price{
-    color:#9a8372;
-    font-size:15px;
-    text-decoration:line-through;
+.price-row{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:10px;
 }
 
 .new-price{
-    color:#b5541c;
-    font-size:27px;
+    color:var(--navy);
+    font-size:28px;
     font-weight:800;
+    line-height:1.1;
+}
+
+.old-price{
+    color:#788ca2;
+    font-size:14px;
+    font-weight:500;
+    text-decoration:line-through;
+}
+
+.save-pill{
+    display:inline-flex;
+    align-items:center;
+    align-self:flex-start;
+    padding:5px 12px;
+    border-radius:50px;
+    background:linear-gradient(135deg,var(--navy),var(--ice-deep));
+    border:1px solid rgba(217,181,99,.7);
+    color:var(--champagne);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.4px;
+}
+
+.offer-applied{
+    color:var(--text-soft);
+    font-size:12px;
+    font-weight:500;
 }
 
 .offer-card .btn{
     display:block;
     width:100%;
+    margin-top:auto;
     padding:14px 20px;
     text-align:center;
-    background:linear-gradient(135deg,#6a1f33,#4a1020);
+    background:linear-gradient(135deg,var(--navy-light),var(--midnight));
     border:1px solid var(--gold);
-    color:var(--gold-light);
+    color:var(--champagne);
     box-shadow:none;
 }
 
 .offer-card .btn:hover{
-    background:linear-gradient(135deg,#f6cf8d,#e0a24a 55%,#c8741f);
-    color:#2a1208;
-    box-shadow:0 12px 28px rgba(224,162,74,.45);
+    background:linear-gradient(135deg,#fff3cd,var(--champagne) 40%,var(--gold) 85%);
+    color:#0a1728;
+    box-shadow:
+        0 12px 28px rgba(217,181,99,.38),
+        0 0 22px rgba(142,202,230,.25);
 }
 
 
@@ -377,30 +601,43 @@ a{
     padding:115px 0;
     text-align:center;
     background:
-        radial-gradient(circle at 50% 0%,rgba(200,101,27,.28),transparent 55%),
-        linear-gradient(180deg,var(--brown),var(--espresso));
+        radial-gradient(circle at 50% 0%,rgba(142,202,230,.22),transparent 55%),
+        radial-gradient(circle at 80% 100%,rgba(217,181,99,.14),transparent 45%),
+        linear-gradient(180deg,var(--navy),var(--midnight));
+}
+
+.story-snow{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        radial-gradient(circle,rgba(255,255,255,.55) 1.6px,transparent 2.6px),
+        radial-gradient(circle,rgba(207,230,255,.4) 1px,transparent 2px);
+    background-size:240px 240px;
+    animation:snowFar 18s linear infinite;
+    opacity:.6;
 }
 
 .offer-story::before{
-    content:"🍂";
+    content:"❄";
     position:absolute;
     top:12%;
     left:8%;
     font-size:60px;
-    opacity:.4;
-    transform:rotate(-20deg);
+    color:rgba(207,230,255,.32);
+    text-shadow:0 0 24px rgba(142,202,230,.45);
     animation:sway 8s ease-in-out infinite;
 }
 
 .offer-story::after{
-    content:"🍁";
+    content:"✦";
     position:absolute;
-    bottom:12%;
+    bottom:14%;
     right:9%;
-    font-size:52px;
-    opacity:.4;
-    transform:rotate(15deg);
-    animation:sway 10s ease-in-out infinite reverse;
+    font-size:44px;
+    color:rgba(245,225,164,.42);
+    text-shadow:0 0 20px rgba(217,181,99,.5);
+    animation:twinkle 3.2s ease-in-out infinite alternate;
 }
 
 .story-content{
@@ -413,7 +650,7 @@ a{
 .story-content span{
     display:block;
     margin-bottom:16px;
-    color:var(--gold);
+    color:var(--champagne);
     font-size:13px;
     font-weight:700;
     letter-spacing:5px;
@@ -425,11 +662,11 @@ a{
     font-family:var(--serif);
     font-size:clamp(30px,4.6vw,50px);
     line-height:1.25;
-    color:var(--cream-2);
+    color:#f3f8ff;
 }
 
 .story-content p{
-    color:rgba(255,235,210,.75);
+    color:rgba(215,233,252,.8);
     font-size:17px;
     line-height:1.9;
 }
@@ -441,7 +678,7 @@ a{
 
 .offer-features{
     padding:95px 0;
-    background:var(--cream-2);
+    background:var(--snow-white);
 }
 
 .features-grid{
@@ -453,17 +690,19 @@ a{
 .feature-box{
     padding:38px 22px;
     text-align:center;
-    background:#fff;
+    background:#ffffff;
     border-radius:22px;
-    border:1px solid rgba(201,138,53,.28);
-    box-shadow:0 14px 34px rgba(59,15,28,.07);
+    border:1px solid rgba(122,184,232,.3);
+    box-shadow:0 14px 34px rgba(12,32,56,.06);
     transition:.35s;
 }
 
 .feature-box:hover{
     transform:translateY(-8px);
     border-color:var(--gold);
-    box-shadow:0 24px 50px rgba(59,15,28,.16);
+    box-shadow:
+        0 24px 50px rgba(12,32,56,.13),
+        0 0 28px rgba(142,202,230,.22);
 }
 
 .feature-box .icon{
@@ -475,16 +714,18 @@ a{
     margin:0 auto 20px;
     border-radius:50%;
     font-size:28px;
-    background:linear-gradient(135deg,#7a2338,#c8651b);
+    background:linear-gradient(135deg,var(--navy),#22588c);
     border:2px solid var(--gold);
-    box-shadow:0 10px 24px rgba(200,101,27,.35);
+    box-shadow:
+        0 10px 24px rgba(19,70,120,.28),
+        0 0 18px rgba(142,202,230,.22);
 }
 
 .feature-box h3{
     margin-bottom:8px;
     font-family:var(--serif);
     font-size:19px;
-    color:var(--espresso);
+    color:var(--text-dark);
 }
 
 .feature-box p{
@@ -501,8 +742,9 @@ a{
     padding:105px 0;
     text-align:center;
     background:
-        radial-gradient(circle at 20% 20%,rgba(240,162,75,.18),transparent 50%),
-        linear-gradient(135deg,#4a1020,var(--brown));
+        radial-gradient(circle at 20% 20%,rgba(142,202,230,.2),transparent 50%),
+        radial-gradient(circle at 85% 80%,rgba(217,181,99,.14),transparent 48%),
+        linear-gradient(135deg,#091b33,var(--navy-light));
 }
 
 .offer-testimonial blockquote{
@@ -512,7 +754,7 @@ a{
     font-size:clamp(21px,3vw,32px);
     font-style:italic;
     line-height:1.6;
-    color:var(--cream-2);
+    color:#f3f8ff;
 }
 
 .offer-testimonial blockquote::before{
@@ -521,12 +763,12 @@ a{
     height:50px;
     font-size:100px;
     line-height:.9;
-    color:var(--gold);
-    opacity:.55;
+    color:var(--champagne);
+    opacity:.6;
 }
 
 .offer-testimonial h4{
-    color:var(--gold);
+    color:var(--champagne);
     font-size:13px;
     font-weight:700;
     letter-spacing:3px;
@@ -539,19 +781,22 @@ a{
 =========================================*/
 
 .offer-cta{
+    position:relative;
+    overflow:hidden;
     padding:115px 0;
     text-align:center;
     background:
-        radial-gradient(circle at 50% 110%,rgba(240,162,75,.35),transparent 60%),
-        var(--espresso);
+        radial-gradient(circle at 50% 110%,rgba(142,202,230,.28),transparent 55%),
+        radial-gradient(circle at 50% 100%,rgba(217,181,99,.2),transparent 40%),
+        var(--midnight);
 }
 
 .offer-cta h2{
     margin-bottom:18px;
     font-family:var(--serif);
     font-size:clamp(32px,5vw,54px);
-    color:var(--gold-light);
-    background:linear-gradient(180deg,#ffe2ac,#f0a24b 60%,#c8651b);
+    color:var(--champagne); /* fallback */
+    background:linear-gradient(180deg,#ffffff 0%,#d7ecff 38%,var(--champagne) 75%,var(--gold) 100%);
     -webkit-background-clip:text;
     background-clip:text;
     -webkit-text-fill-color:transparent;
@@ -560,27 +805,45 @@ a{
 .offer-cta p{
     max-width:560px;
     margin:0 auto 36px;
-    color:rgba(255,235,210,.8);
+    color:rgba(220,236,255,.82);
     font-size:17px;
 }
 
 
 /*=========================================
-                ANIMATION
+                ANIMATIONS
 =========================================*/
 
+@keyframes snowNear{
+    from{ background-position:0 0; }
+    to{ background-position:200px 200px; }
+}
+
+@keyframes snowFar{
+    from{ background-position:0 0; }
+    to{ background-position:-300px 300px; }
+}
+
 @keyframes sway{
-    0%,100%{ translate:0 0; }
-    50%{ translate:-14px 22px; }
+    0%,100%{ transform:translate(0,0) rotate(-8deg); }
+    50%{ transform:translate(-14px,20px) rotate(12deg); }
+}
+
+@keyframes floatSpin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
 }
 
 @keyframes twinkle{
-    from{ opacity:.12; }
-    to{ opacity:.3; }
+    from{ opacity:.2; }
+    to{ opacity:.5; }
 }
 
 @media (prefers-reduced-motion:reduce){
     .hero-overlay,
+    .hero-overlay::before,
+    .hero-overlay::after,
+    .story-snow,
     .offer-hero::before,
     .offer-hero::after,
     .offer-story::before,
@@ -606,7 +869,7 @@ a{
 
 .offer-hero::before{
     right:4%;
-    font-size:56px;
+    font-size:60px;
 }
 
 }
@@ -619,7 +882,16 @@ a{
 @media (max-width:768px){
 
 .offer-hero{
-    padding:100px 0 130px;
+    padding:26px 0 130px;
+}
+
+.hero-topbar{
+    margin-bottom:52px;
+}
+
+.back-home-btn{
+    padding:9px 16px;
+    font-size:12.5px;
 }
 
 .offer-hero p{
@@ -635,7 +907,7 @@ a{
 }
 
 .offer-hero::before{
-    top:6%;
+    top:8%;
     font-size:44px;
 }
 
@@ -643,12 +915,12 @@ a{
     display:none;
 }
 
-.autumn-banner{
+.winter-banner{
     margin-top:-80px;
-    background:linear-gradient(to bottom,transparent 80px,var(--cream) 80px);
+    background:linear-gradient(to bottom,transparent 80px,var(--frost-bg) 80px);
 }
 
-.autumn-banner img{
+.winter-banner img{
     border-radius:16px;
 }
 
@@ -665,17 +937,21 @@ a{
     letter-spacing:4px;
 }
 
+.section-subtitle{
+    font-size:14px;
+}
+
 .product-grid{
     grid-template-columns:1fr;
     gap:24px;
 }
 
-.offer-card img{
+.offer-img-wrap{
     height:260px;
 }
 
 .offer-content{
-    padding:22px 20px 24px;
+    padding:20px 20px 22px;
 }
 
 .offer-story{
@@ -688,7 +964,7 @@ a{
 }
 
 .offer-story::before{
-    font-size:40px;
+    font-size:38px;
 }
 
 .offer-story::after{
@@ -746,8 +1022,103 @@ a{
     letter-spacing:0;
 }
 
-.offer-card img{
+.offer-img-wrap{
     height:230px;
 }
 
+.new-price{
+    font-size:25px;
+}
+
+.save-pill{
+    font-size:11.5px;
+}
+
+}
+
+/*=========================================
+         FLOATING MUSIC TOGGLE
+=========================================*/
+
+.music-btn{
+    position:fixed;
+    right:24px;
+    bottom:24px;
+    z-index:999;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 20px;
+    border-radius:50px;
+    cursor:pointer;
+    background:rgba(12,32,56,.82);
+    border:1px solid rgba(217,181,99,.65);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    color:var(--champagne);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.4px;
+    box-shadow:
+        0 12px 30px rgba(6,16,31,.42),
+        0 0 22px rgba(142,202,230,.2);
+    transition:transform .3s ease,box-shadow .3s ease,background .3s ease;
+}
+
+.music-btn:hover{
+    transform:translateY(-3px);
+    background:rgba(21,52,88,.92);
+    box-shadow:
+        0 16px 36px rgba(6,16,31,.52),
+        0 0 26px rgba(217,181,99,.32);
+}
+
+.eq-bars{
+    display:inline-flex;
+    align-items:flex-end;
+    gap:3px;
+    height:14px;
+}
+
+.eq-bars i{
+    display:block;
+    width:3px;
+    height:5px;
+    border-radius:3px;
+    background:var(--champagne);
+    transition:height .2s ease;
+}
+
+.music-btn.is-playing .eq-bars i{
+    animation:eqPulse .9s ease-in-out infinite;
+}
+
+.music-btn.is-playing .eq-bars i:nth-child(2){
+    animation-delay:.2s;
+}
+
+.music-btn.is-playing .eq-bars i:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes eqPulse{
+    0%,100%{ height:4px; }
+    50%{ height:14px; }
+}
+
+@media (max-width:768px){
+    .music-btn{
+        right:16px;
+        bottom:16px;
+        padding:10px 16px;
+        font-size:12px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce){
+    .music-btn.is-playing .eq-bars i{
+        animation:none;
+        height:10px;
+    }
 }
